@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vælg entiteter til UltraBar",
+        "description": "Vælg hele typer eller enkelte entiteter. Nye entiteter af en valgt type medtages automatisk. Fravalg har altid forrang. Et tomt udvalg deler ingenting.",
+        "data": {
+          "domains": "Medtag alle entiteter af disse typer",
+          "include_entities": "Medtag enkelte entiteter",
+          "exclude_entities": "Udelad enkelte entiteter"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "UltraBar er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vælg entiteter til UltraBar",
+        "description": "Vælg hele typer eller enkelte entiteter. Nye entiteter af en valgt type medtages automatisk. Fravalg har altid forrang. Et tomt udvalg deler ingenting.",
+        "data": {
+          "domains": "Medtag alle entiteter af disse typer",
+          "include_entities": "Medtag enkelte entiteter",
+          "exclude_entities": "Udelad enkelte entiteter"
+        }
+      }
+    }
+  }
+}

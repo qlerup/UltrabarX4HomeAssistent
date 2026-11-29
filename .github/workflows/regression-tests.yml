@@ -1,0 +1,11 @@
+name: Integration tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against Home Assistant Core
+        run: docker run --rm -v "$PWD:/work:ro" -w /work --entrypoint python ghcr.io/home-assistant/home-assistant:2026.11.1 -Bm unittest discover -s tests -v

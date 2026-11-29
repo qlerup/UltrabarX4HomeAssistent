@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select entities for UltraBar",
+        "description": "Select whole domains or individual entities. New entities in a selected domain are included automatically. Exclusions always take precedence. An empty selection shares nothing.",
+        "data": {
+          "domains": "Include all entities in these domains",
+          "include_entities": "Include individual entities",
+          "exclude_entities": "Exclude individual entities"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "UltraBar is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select entities for UltraBar",
+        "description": "Select whole domains or individual entities. New entities in a selected domain are included automatically. Exclusions always take precedence. An empty selection shares nothing.",
+        "data": {
+          "domains": "Include all entities in these domains",
+          "include_entities": "Include individual entities",
+          "exclude_entities": "Exclude individual entities"
+        }
+      }
+    }
+  }
+}
