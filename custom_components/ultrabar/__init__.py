@@ -9,15 +9,7 @@ from homeassistant.helpers.http import KEY_HASS
 
 from .const import DOMAIN, DOMAINS, EXCLUDE, INCLUDE
 
-POWER = ("turn_on", "turn_off", "toggle")
-ACTIONS = {
-    "light": POWER,
-    "switch": POWER,
-    "input_boolean": POWER,
-    "button": ("press",),
-    "input_button": ("press",),
-    "scene": ("turn_on",),
-}
+from .controls import capabilities, parameters, service
 
 
 async def async_setup(hass, config):
@@ -49,8 +41,8 @@ def selected_ids(hass):
 def describe(hass, state, permissions):
     actions = []
     if state.state != "unavailable" and permissions.check_entity(state.entity_id, POLICY_CONTROL):
-        actions = [action for action in ACTIONS.get(state.domain, ())
-                   if hass.services.has_service(state.domain, action)]
+        actions = [action for action in capabilities(state)
+                   if hass.services.has_service(state.domain, service(action))]
     return {
         "entity_id": state.entity_id,
         "domain": state.domain,
@@ -58,6 +50,10 @@ def describe(hass, state, permissions):
         "state": state.state,
         "unit_of_measurement": state.attributes.get("unit_of_measurement"),
         "actions": actions,
+        "attributes": {key: state.attributes[key] for key in (
+            "brightness", "rgb_color", "color_temp_kelvin", "min_color_temp_kelvin",
+            "max_color_temp_kelvin", "current_position", "supported_color_modes",
+        ) if key in state.attributes},
     }
 
 
@@ -105,7 +101,7 @@ class UltraBarEntity(HomeAssistantView):
             body = await request.json()
         except ValueError:
             return self.json({"error": "invalid_json"}, status_code=400)
-        if not isinstance(body, dict) or body.keys() != {"action"} or not isinstance(body["action"], str):
+        if not isinstance(body, dict) or not isinstance(body.get("action"), str):
             return self.json({"error": "expected_action"}, status_code=400)
 
         hass = request.app[KEY_HASS]
@@ -119,8 +115,12 @@ class UltraBarEntity(HomeAssistantView):
         if action not in describe(hass, state, permissions)["actions"]:
             return self.json({"error": "unsupported_action"}, status_code=400)
         try:
+            data = parameters(state, action, body)
+        except ValueError:
+            return self.json({"error": "invalid_parameters"}, status_code=400)
+        try:
             await hass.services.async_call(
-                state.domain, action, {"entity_id": entity_id},
+                state.domain, service(action), {"entity_id": entity_id, **data},
                 blocking=True, context=self.context(request),
             )
         except Unauthorized:

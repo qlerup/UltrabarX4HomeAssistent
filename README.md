@@ -32,6 +32,7 @@ Brug `GET /api/ultrabar/v1/entities/light.stue` til at hente én lampes aktuelle
 
 Send fx `POST /api/ultrabar/v1/entities/light.stue` med `Content-Type: application/json` og kroppen `{"action":"turn_on"}`. Brug samme Bearer-token som ved læsning. Svaret indeholder entiteten med senest kendte tilstand. En fysisk enhed kan rapportere ændringen senere. Hent da tilstanden igen med GET.
 
-Lys, kontakter og input-booleans understøtter `turn_on`, `turn_off` og `toggle`. Knapper understøtter `press` og scener `turn_on`. Øvrige typer kan aflæses. Vis kun handlingerne i entitetens `actions`. Ved gentagelse efter en netværksfejl kan `toggle` og `press` udføre handlingen igen.
+Lys, kontakter og input-booleans understøtter `turn_on`, `turn_off` og `toggle`. Knapper understøtter `press` og scener `turn_on`. Sensorer kan aflæses. Vis kun handlingerne i entitetens `actions`. Ved gentagelse efter en netværksfejl kan `toggle` og `press` udføre handlingen igen.
 
 Fravalgte entiteter giver HTTP 404. Manglende login giver 401, manglende styringsrettighed ved læseadgang giver 403, en ukendt handling giver 400, og en utilgængelig enhed giver 409 ved styring.
+Lys kan desuden tilbyde `set_brightness` med `brightness_pct` (0–100), `set_color` med `rgb_color` ([R,G,B]) og `set_temperature` med `color_temp_kelvin`. Gardiner tilbyder `open_cover`, `close_cover`, `stop_cover` og/eller `set_cover_position` med `position` (0–100). Læs aktuelle værdier og kelvingrænser i `attributes`.
